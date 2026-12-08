@@ -1,0 +1,51 @@
+{
+  "AimlapiSearch": {
+    "name": "AimlapiSearch",
+    "description": "使用 AI/ML API Toolbox 搜索公共网络，返回按相关性排序的网页结果（title、url、snippet）；需要全文时调用 AimlapiFetch。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "搜索查询，不能全为空白；支持 site:、引号短语等 Google 风格运算符。"
+        },
+        "max_results": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 10,
+          "description": "返回结果数量。"
+        },
+        "site": {
+          "type": "string",
+          "description": "只返回该域名下的结果，例如 \"zh.wikipedia.org\"。"
+        },
+        "freshness": {
+          "type": "string",
+          "enum": ["last_24_hours", "last_week", "last_month", "last_year"],
+          "description": "只返回该时间窗口内发布的页面。"
+        }
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    }
+  },
+  "AimlapiFetch": {
+    "name": "AimlapiFetch",
+    "description": "使用 AI/ML API Toolbox 获取公开网页，返回标题和 Markdown 正文。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 8192,
+          "description": "要获取的完整 HTTP 或 HTTPS 网页 URL，必须包含主机名，不能包含用户名或密码。"
+        }
+      },
+      "required": ["url"],
+      "additionalProperties": false
+    }
+  }
+}

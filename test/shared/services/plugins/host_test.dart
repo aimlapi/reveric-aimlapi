@@ -323,6 +323,37 @@ void main() {
       }
     }
   });
+  test('bundled AI/ML API plugin is listed but starts disabled', () async {
+    const root = 'assets/plugins/reveric.aimlapi';
+    final manifest = PluginManifest.fromJson(
+      jsonDecode(File('$root/plugin.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    expect(manifest.id, 'reveric.aimlapi');
+    expect(File('$root/${manifest.main}').existsSync(), true);
+    final code = File('$root/${manifest.main}').readAsStringSync();
+    expect(code, contains('"tools.aimlapi.com"'));
+    final db = AppDatabase.forTest(NativeDatabase.memory());
+    final host = PluginHostService(
+      dao: db.pluginDao,
+      registry: PluginRegistry(hostToolNames: {}),
+      packages: () async => [PluginPackage(root, manifest, code)],
+      executorFactory: (call, stop) => FakeExecutor(),
+      platform: 'windows',
+    );
+    try {
+      await host.start();
+      final status = host.statuses.single;
+      expect(status.id, 'reveric.aimlapi');
+      expect(status.source, 'bundled');
+      expect(status.enabled, false);
+      expect(status.state, 'disabled');
+    } finally {
+      await host.dispose();
+      await db.close();
+    }
+  });
+
   test('bundled permissions stay revoked across restart and upgrade', () async {
     final db = AppDatabase.forTest(NativeDatabase.memory());
     addTearDown(db.close);

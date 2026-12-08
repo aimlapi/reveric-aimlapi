@@ -1,0 +1,36 @@
+{
+  "id": "reveric.aimlapi",
+  "name": {
+    "en": "AI/ML API Search / Fetch",
+    "zh-CN": "AI/ML API 搜索 / 读取"
+  },
+  "description": {
+    "en": "Web search and page retrieval as Markdown through the AI/ML API Toolbox. Requires an AI/ML API Key; runs are billed to that account.",
+    "zh-CN": "通过 AI/ML API Toolbox 进行网页搜索，并以 Markdown 读取页面。需要 AI/ML API Key，调用费用计入该账户。"
+  },
+  "version": "1.0.0",
+  "author": "Reveric",
+  "pluginApiVersion": "^1",
+  "main": "dist/index.js",
+  "settings": {
+    "fields": {
+      "apiKey": {
+        "type": "secret",
+        "title": "API Key",
+        "description": {
+          "en": "AI/ML API Key from https://aimlapi.com/app/keys. The same key works for the AI/ML API model provider.",
+          "zh-CN": "在 https://aimlapi.com/app/keys 创建的 AI/ML API Key，与 AI/ML API 模型供应商使用同一个 Key。"
+        }
+      }
+    },
+    "actions": {
+      "verifyApiKey": {
+        "title": {
+          "en": "Verify API Key",
+          "zh-CN": "验证 API Key"
+        },
+        "requires": ["apiKey"]
+      }
+    }
+  }
+}
