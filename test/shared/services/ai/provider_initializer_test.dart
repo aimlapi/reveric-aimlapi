@@ -149,6 +149,68 @@ void main() {
       );
     });
   }
+  for (final status in [200, 307]) {
+    test(
+      'AI/ML API sends the key only to api.aimlapi.com (HTTP $status)',
+      () async {
+        // A stale or edited base URL must not move the key off the fixed host.
+        final provider = aiProviderBuiltinById(
+          'aimlapi',
+        )!.copyWith(baseUrl: 'https://relay.example/v1', apiKey: 'account-key');
+        final requests = <http.Request>[];
+        final initializer = AiProviderInitializer(
+          config: provider,
+          chatModel: aimlapiPresetModels.first,
+          httpClient: MockClient((r) async {
+            requests.add(r);
+            if (status == 307) {
+              return http.Response(
+                '',
+                307,
+                headers: {'location': 'https://relay.example/v1/chat'},
+              );
+            }
+            return http.Response(
+              jsonEncode({
+                'choices': [
+                  {
+                    'index': 0,
+                    'message': {'role': 'assistant', 'content': 'ok'},
+                    'finish_reason': 'stop',
+                  },
+                ],
+              }),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        );
+        addTearDown(initializer.dispose);
+        final api = await initializer.initialize();
+        try {
+          await api.chat(
+            messages: [AgentMessage.user(id: 'user', content: 'hello')],
+          );
+        } catch (_) {
+          // The redirect case only checks where the key went.
+          if (status == 200) rethrow;
+        }
+        expect(requests, isNotEmpty);
+        for (final r in requests) {
+          expect(
+            r.url.toString(),
+            'https://api.aimlapi.com/v1/chat/completions',
+          );
+          expect(r.headers['Authorization'], 'Bearer account-key');
+          expect(
+            (jsonDecode(r.body) as Map)['model'],
+            aimlapiPresetModels.first,
+          );
+        }
+      },
+    );
+  }
+
   test(
     'Volcengine chat uses the fixed domestic Ark route and shared API key',
     () async {

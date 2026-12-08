@@ -94,6 +94,7 @@ String localizedProviderTypeDescription(
     AiProviderType.sand_ai => LocaleKeys.providerDescriptionSandAi,
     AiProviderType.purefox => LocaleKeys.providerDescriptionPurefox,
     AiProviderType.purefox_media => LocaleKeys.providerDescriptionPurefoxMedia,
+    AiProviderType.aimlapi => LocaleKeys.providerDescriptionAimlapi,
   };
   return context.t(key);
 }

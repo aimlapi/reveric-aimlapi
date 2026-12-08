@@ -105,5 +105,10 @@
     "page": "https://img.purefox.org",
     "source": "https://img.purefox.org/purefox_1_eye_192.png",
     "file": "purefox_media.png"
+  },
+  "aimlapi": {
+    "page": "https://aimlapi.com",
+    "source": "https://cdn.prod.website-files.com/65b8f36fa600366bc7cf9a67/6af63c1a7a0da0c33dd3cda9_aimlapi-apple-touch-20261113.png (apple-touch-icon, resized to 128x128)",
+    "file": "aimlapi.png"
   }
 }

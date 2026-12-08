@@ -10,6 +10,7 @@ const providerChannelUrls = {
       'https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_reveric',
   'purefox': 'https://purefox.org/keys',
   'purefox_media': 'https://img.purefox.org/',
+  'aimlapi': 'https://aimlapi.com/app/keys',
   'api88': 'https://88api.net/sign-up?aff=5q8X',
   'apikey': 'https://apikey.fun/register?aff=axonhub',
   'noonoo': 'https://noonoo.ai/login?aff=Y3u6',
@@ -68,6 +69,7 @@ const providerLogoAssets = <String, String>{
   'compshare': 'assets/icons/providers/compshare.png',
   'purefox': 'assets/icons/providers/purefox.png',
   'purefox_media': 'assets/icons/providers/purefox_media.png',
+  'aimlapi': 'assets/icons/providers/aimlapi.png',
 };
 
 String? providerLogoAsset(String type) =>

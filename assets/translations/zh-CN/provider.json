@@ -171,6 +171,7 @@
   "provider.asset_secret_key_label": "Secret Access Key",
   "provider.description_purefox": "PureFox 中转站：一个 Key 畅用 GPT、Claude、Gemini 等主流模型，接入稳定省心。",
   "provider.description_purefox_media": "PureFox 生图站：Nano Banana、GPT Image、Seedream 一站直连，灵感即出图。",
+  "provider.description_aimlapi": "AI/ML API：一个 OpenAI 兼容的 Key 即可使用 GPT、Claude、Gemini、DeepSeek、Qwen 等对话模型。",
   "provider.purefox_promo_list_tagline": "多模型一号通吃 · 接入省心",
   "provider.purefox_media_promo_list_tagline": "直连主流生图模型 · 专注出图",
   "provider.plugin_unavailable": "供应商插件未启用或不可用，仍可编辑名称和切换此实例的启停状态。",

@@ -67,6 +67,7 @@ enum AiProviderType {
   bach,
   purefox,
   purefox_media,
+  aimlapi,
   moss,
 }
 
@@ -368,6 +369,12 @@ final Map<String, AiProviderTypeConfig> aiProviderTypeConfigs = {
     videoProtocol: VideoProtocol.purefox_media,
     fixedBaseUrl: true,
   ),
+  'aimlapi': AiProviderTypeConfig(
+    displayName: 'AI/ML API',
+    modelIdSource: ModelIdSource.open,
+    textModelKinds: _chatOnlyKinds,
+    fixedBaseUrl: true,
+  ),
 };
 
 /// Persisted type identity is shared by built-ins and plugin instances.
@@ -405,6 +412,7 @@ String aiProviderFixedBaseUrl(AiProviderType type) => switch (type) {
   AiProviderType.doubao_audio => 'https://openspeech.bytedance.com/api/v3',
   AiProviderType.purefox => 'https://vip.purefox.org/v1',
   AiProviderType.purefox_media => 'https://img.purefox.org/v1',
+  AiProviderType.aimlapi => 'https://api.aimlapi.com/v1',
   _ => '',
 };
 
@@ -413,6 +421,14 @@ String? aiProviderAlternateBaseUrl(AiProviderType type) => switch (type) {
   AiProviderType.agnes => agnesChinaBaseUrl,
   _ => null,
 };
+
+/// AI/ML API 预置的对话型号：均支持工具调用与流式输出，其余型号可在配置页拉取。
+const aimlapiPresetModels = <String>[
+  'openai/gpt-5.4-mini',
+  'anthropic/claude-sonnet-5.5',
+  'google/gemini-3-flash-preview',
+  'deepseek/deepseek-v4-flash',
+];
 
 /// Codex 新配置的预设目录。
 const codexPresetModels = <String>['gpt-6-astra', 'gpt-6-luna', 'gpt-6.1-sol'];
@@ -882,6 +898,28 @@ final List<AiProvider> aiProviderBuiltinDefaults = [
       'grok-4.20-multi-agent-0309',
     ],
     imageModels: ['grok-2-image-1212'],
+    embeddingModels: const [],
+    temperature: 0.7,
+    maxTurns: 512,
+    proxyUrl: '',
+    proxyUsername: '',
+    proxyPassword: '',
+    updatedAt: _builtinEpoch,
+    deletedAt: notDeletedSentinel,
+  ),
+  AiProvider(
+    asrModels: const [],
+    audioModels: const [],
+    videoModels: const [],
+    id: 'aimlapi',
+    name: 'AI/ML API',
+    builtin: true,
+    type: 'aimlapi',
+    enabled: false,
+    apiKey: '',
+    baseUrl: aiProviderFixedBaseUrl(AiProviderType.aimlapi),
+    models: aimlapiPresetModels,
+    imageModels: const [],
     embeddingModels: const [],
     temperature: 0.7,
     maxTurns: 512,

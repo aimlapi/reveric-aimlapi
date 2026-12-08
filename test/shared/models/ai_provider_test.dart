@@ -393,6 +393,25 @@ void main() {
     },
   );
 
+  test('AI/ML API is a disabled built-in on a fixed OpenAI-compatible URL', () {
+    final provider = aiProviderBuiltinById('aimlapi')!;
+    expect(provider.builtin, true);
+    expect(provider.enabled, false);
+    expect(provider.apiKey, isEmpty);
+    expect(provider.typeEnum, AiProviderType.aimlapi);
+    expect(provider.name, 'AI/ML API');
+    expect(aiProviderTypeConfigFor('aimlapi')!.fixedBaseUrl, true);
+    expect(
+      provider.copyWith(baseUrl: 'https://relay.example/v1').effectiveBaseUrl,
+      'https://api.aimlapi.com/v1',
+    );
+    expect(provider.models, aimlapiPresetModels);
+    expect(providerChannelUrls['aimlapi'], 'https://aimlapi.com/app/keys');
+    expect(providerLogoAssets['aimlapi'], 'assets/icons/providers/aimlapi.png');
+    // Built-ins stay out of the stored defaults, so existing setups are untouched.
+    expect(AiSettings.defaults().providers, isEmpty);
+  });
+
   test('default providers exclude removed hosted channels', () {
     expect(aiProviderBuiltinById('reveric'), isNull);
     expect(aiProviderBuiltinById('public_welfare'), isNull);

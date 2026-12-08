@@ -154,6 +154,7 @@ class AiProviderInitializer {
       case AiProviderType.atlascloud:
       case AiProviderType.agnes:
       case AiProviderType.purefox:
+      case AiProviderType.aimlapi:
       case AiProviderType.openai_compatible:
       case AiProviderType.xai:
       case AiProviderType.deepseek:

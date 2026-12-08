@@ -4167,6 +4167,7 @@ abstract final class LocaleKeys {
   static const providerDescriptionPurefox = 'provider.description_purefox';
   static const providerDescriptionPurefoxMedia =
       'provider.description_purefox_media';
+  static const providerDescriptionAimlapi = 'provider.description_aimlapi';
   static const providerPurefoxPromoListTagline =
       'provider.purefox_promo_list_tagline';
   static const providerPurefoxMediaPromoListTagline =
